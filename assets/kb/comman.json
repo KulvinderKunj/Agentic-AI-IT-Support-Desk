@@ -1,0 +1,649 @@
+[
+  {
+    "metadata": {
+      "title": "Forgotten Wi-Fi Network / Credential Cleanup",
+      "category": "Connectivity",
+      "tags": ["WiFi", "Connection", "Credentials", "Network"]
+    },
+    "content": {
+      "problem": "User cannot connect to a known Wi-Fi network due to saved credentials being incorrect or outdated.",
+      "symptoms": ["'Unable to connect to this network' error.", "Constant prompting for a password that is known to be correct.", "WiFi signal is strong but connection fails."],
+      "preconditions": ["User is within range of the network.", "WiFi adapter is enabled."],
+      "resolution_steps": [
+        "Go to WiFi Settings -> Manage Known Networks.",
+        "Select the 'Corporate' or target SSID and click 'Forget'.",
+        "Turn WiFi off for 5 seconds and turn it back on.",
+        "Select the network again from the list.",
+        "Enter current corporate credentials when prompted.",
+        "Verify internet access by navigating to an internal portal."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not share WiFi passwords with personal devices.", "Do not use 'Public' WiFi for corporate work without a VPN."],
+        "escalation_criteria": ["Network fails to appear in the list at all.", "Hardware switch for WiFi is broken."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "VPN Stuck on 'Connecting' or 'Handshake'",
+      "category": "Connectivity",
+      "tags": ["VPN", "Remote", "Handshake", "Protocol"]
+    },
+    "content": {
+      "problem": "The VPN client initiates the connection but hangs indefinitely before establishing a secure tunnel.",
+      "symptoms": ["Spinner icon rotates for minutes without error.", "Status remains at 'Connecting...'.", "User cannot access internal tools despite being 'connected'."],
+      "preconditions": ["User has a stable home internet connection.", "VPN client is updated."],
+      "resolution_steps": [
+        "Cancel the current connection attempt.",
+        "Enter VPN client settings and change the Protocol (e.g., from IKEv2 to OpenVPN or SSL).",
+        "Disconnect from home Wi-Fi and reconnect to refresh the local IP.",
+        "Restart the 'Base Filtering Engine' service in Windows Services (msc).",
+        "Try connecting again."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not disable the system firewall to 'fix' the VPN.", "Do not use unauthorized third-party VPN clients."],
+        "escalation_criteria": ["VPN fails on multiple different networks (indicates client software corruption)."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "Mouse or Keyboard Not Responding",
+      "category": "Peripherals",
+      "tags": ["Hardware", "Input", "USB", "Peripheral"]
+    },
+    "content": {
+      "problem": "External input devices are plugged in but do not move the cursor or input text.",
+      "symptoms": ["Mouse laser is off.", "Keyboard lights (NumLock) do not turn on.", "Windows 'USB Device Not Recognized' pop-up."],
+      "preconditions": ["Device is physically plugged in (not wireless/battery-dead)."],
+      "resolution_steps": [
+        "Unplug the device and plug it into a different USB port directly on the laptop (bypass the dock).",
+        "If wireless, replace the batteries and re-seat the USB dongle.",
+        "Open Device Manager and uninstall the 'HID-compliant mouse/keyboard' driver.",
+        "Restart the computer to allow Windows to reinstall the driver automatically.",
+        "Test the peripheral on another machine to confirm if the hardware itself is defective."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not use cleaning liquids inside the USB ports.", "Do not forcefully bend USB connectors."],
+        "escalation_criteria": ["USB ports on the laptop do not work with any device (Motherboard failure)."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "Dual-Monitor Display Order Swapped",
+      "category": "Peripherals",
+      "tags": ["Display", "Monitor", "Settings", "Setup"]
+    },
+    "content": {
+      "problem": "User's mouse moves to the left to reach the right monitor, or vice versa.",
+      "symptoms": ["Desktop icons appear on the wrong screen.", "Mouse movement is non-intuitive across screens."],
+      "preconditions": ["Two monitors are successfully detected and showing an image."],
+      "resolution_steps": [
+        "Right-click on the Desktop and select 'Display Settings'.",
+        "Click the 'Identify' button to see which monitor is '1' and which is '2'.",
+        "In the diagram, click and drag the monitor icons to match their physical positions on the desk.",
+        "Click 'Apply'.",
+        "Verify by moving the mouse across the boundary."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not physically swap monitor cables while the PC is under heavy load."],
+        "escalation_criteria": ["One monitor is not detected even after dragging icons."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "Email Attachment Too Large to Send",
+      "category": "Productivity",
+      "tags": ["Email", "Outlook", "Attachment", "Limit"]
+    },
+    "content": {
+      "problem": "User receives an error that the file size exceeds the 25MB email limit.",
+      "symptoms": ["Outlook pop-up: 'The file you’re attaching is bigger than the server allows'.", "Email stuck in Outbox."],
+      "preconditions": ["File is essential for the recipient.", "User has access to company cloud storage."],
+      "resolution_steps": [
+        "Upload the file to OneDrive or SharePoint.",
+        "Right-click the file and select 'Share' -> 'Copy Link'.",
+        "Paste the link into the email instead of attaching the physical file.",
+        "Alternatively, right-click the file on your PC and select 'Send to' -> 'Compressed (zipped) folder' to reduce size."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not use personal file-sharing sites (WeTransfer, Mega) for corporate data.", "Do not split sensitive files into multiple parts without encryption."],
+        "escalation_criteria": ["Cloud storage is full and user cannot upload the link."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "Office Document Stuck in 'Read-Only' Mode",
+      "category": "Productivity",
+      "tags": ["Office", "Excel", "Word", "Permissions"]
+    },
+    "content": {
+      "problem": "User can open a document but cannot save changes, seeing a 'Read-Only' warning.",
+      "symptoms": ["Yellow bar at the top of Word/Excel: 'Read-Only'.", "Unable to click 'Save', only 'Save As'."],
+      "preconditions": ["User usually has write permissions to this file."],
+      "resolution_steps": [
+        "Check if another user has the file open (SharePoint/Shared Drive lock).",
+        "Right-click the file in File Explorer -> Properties -> Uncheck 'Read-only' -> OK.",
+        "In Word/Excel, click 'Enable Editing' if the file originated from the internet.",
+        "Check if the file is stored in a 'Protected View' folder.",
+        "Save a copy to the local Desktop to bypass network-related locks."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not ignore 'Locked by [User]' warnings to prevent data overwrites."],
+        "escalation_criteria": ["Entire folders are appearing as Read-Only for all team members (Server permission reset needed)."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "Suspicious Pop-up or Security Warning",
+      "category": "Security",
+      "tags": ["Security", "Malware", "Pop-up", "Virus"]
+    },
+    "content": {
+      "problem": "Unexpected window appears on screen claiming the system is infected or asking for immediate action.",
+      "symptoms": ["Flashing lights/text on screen.", "Browser redirected to a site saying 'Call this number for support'.", "Sudden system slowdown."],
+      "preconditions": ["Internet connection is active."],
+      "resolution_steps": [
+        "DO NOT click any buttons inside the pop-up.",
+        "Press Alt+F4 to attempt to close the window.",
+        "If it persists, open Task Manager (Ctrl+Shift+Esc) and 'End Task' for the Web Browser.",
+        "Disconnect Wi-Fi immediately to stop potential data exfiltration.",
+        "Open the corporate Antivirus and run a 'Full System Scan'."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not call any phone numbers listed in pop-ups.", "Do not download 'repair tools' suggested by the pop-up."],
+        "escalation_criteria": ["Files are being renamed with strange extensions (Ransomware).", "Antivirus cannot be opened."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "Reporting a Lost or Stolen Laptop",
+      "category": "Security",
+      "tags": ["Lost", "Stolen", "Hardware", "Remote Wipe"]
+    },
+    "content": {
+      "problem": "User's corporate device is missing and contains sensitive data.",
+      "symptoms": ["Device not found in bag/vehicle.", "Confirmed theft."],
+      "preconditions": ["User has access to a secondary phone or computer to report the loss."],
+      "resolution_steps": [
+        "Immediately report the loss to the IT Security Hotline.",
+        "Provide the Device Serial Number or Asset Tag if known.",
+        "IT will initiate a 'Remote Wipe' command via Intune/MDM.",
+        "Change corporate password immediately from a different device.",
+        "Obtain a Police Report number if the device was stolen."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not delay reporting; every minute increases risk of data breach."],
+        "escalation_criteria": ["Device contained unencrypted highly-confidential data."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "Email or Account Password Reset",
+      "category": "Access & Identity",
+      "tags": ["Password", "Email", "Login", "Forgotten"]
+    },
+    "content": {
+      "problem": "User has forgotten their login password for their primary corporate account or email system.",
+      "symptoms": [
+        "Login screen rejects credentials.",
+        "User is unable to access Outlook or Webmail.",
+        "Error: 'Invalid username or password'."
+      ],
+      "preconditions": [
+        "User has a registered recovery phone number or alternate email.",
+        "User is not under a security freeze."
+      ],
+      "resolution_steps": [
+        "Navigate to the 'Self-Service Password Reset' (SSPR) portal.",
+        "Enter corporate email address and complete the CAPTCHA.",
+        "Select verification via SMS code or Authenticator app.",
+        "Input the verification code received.",
+        "Create a new password that meets complexity requirements (12+ chars, symbols, numbers).",
+        "Wait 2 minutes for sync before logging in."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not use previous 5 passwords.", "Do not write the new password on physical media."],
+        "escalation_criteria": ["Recovery methods (SMS/Email) are also inaccessible.", "Account is disabled by HR."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "Browser/Internet Slowness Troubleshooting",
+      "category": "Connectivity",
+      "tags": ["Slow", "Browser", "Chrome", "Internet"]
+    },
+    "content": {
+      "problem": "Webpages are taking an excessive amount of time to load or the browser is hanging.",
+      "symptoms": [
+        "'Page Unresponsive' pop-ups.",
+        "Staggered loading of images/text.",
+        "High CPU usage by browser process."
+      ],
+      "preconditions": [
+        "Laptop is connected to power (to avoid power-saving throttling).",
+        "Company VPN is connected (if required)."
+      ],
+      "resolution_steps": [
+        "Clear Browser Cache: Settings -> Privacy -> Clear Browsing Data (All Time).",
+        "Disable non-essential browser extensions/add-ons.",
+        "Check for excessive open tabs (recommend < 15).",
+        "Open Task Manager (Shift+Esc in Chrome) to identify memory-hogging sites.",
+        "Restart the browser completely."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not download unapproved 'Browser Speed Up' tools.", "Do not disable corporate security extensions."],
+        "escalation_criteria": ["Internet is slow across all browsers and applications (System-wide).", "Ping tests show >200ms latency to internal servers."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "Software Installation Request",
+      "category": "Software",
+      "tags": ["Install", "Adobe", "Zoom", "Request"]
+    },
+    "content": {
+      "problem": "User requires a new application to be installed on their workstation for business purposes.",
+      "symptoms": [
+        "Application missing from Start Menu.",
+        "Prompt for 'Admin Credentials' when running an installer."
+      ],
+      "preconditions": [
+        "Business justification is provided.",
+        "Manager approval for paid software (Adobe Creative Cloud, etc.)."
+      ],
+      "resolution_steps": [
+        "Open 'Software Center' or 'Company Portal' app on the desktop.",
+        "Search for the desired application (e.g., Zoom, Adobe Reader).",
+        "Click 'Install' for self-service applications.",
+        "If the app is restricted, submit a license request through the IT Procurement portal.",
+        "Wait for the automated deployment signal to reach the device."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not download software from public torrent or 'free' sites.", "Do not use personal licenses for corporate software."],
+        "escalation_criteria": ["Installation fails with a 'Disk Space' error.", "Application is not found in the approved catalog."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "App Crashes Upon Saving Files",
+      "category": "Software",
+      "tags": ["Crash", "Save", "File System", "Corruption"]
+    },
+    "content": {
+      "problem": "A specific application closes abruptly or freezes whenever the user attempts to save their work.",
+      "symptoms": [
+        "App window disappears without an error code.",
+        "'Application has stopped working' Windows prompt.",
+        "0-byte files appearing in the save directory."
+      ],
+      "preconditions": [
+        "Target storage (local or network drive) has sufficient space.",
+        "User has 'Write' permissions to the folder."
+      ],
+      "resolution_steps": [
+        "Try 'Save As' with a different filename to rule out file corruption.",
+        "Attempt to save the file to the local 'Desktop' to rule out network latency.",
+        "Check for illegal characters in the filename (e.g., <, >, |, *, ?).",
+        "Disable 'Auto-Save' temporarily to see if the crash persists.",
+        "Run the 'Repair' function for the specific software via Control Panel."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not ignore the crash; unsaved data in RAM may be lost.", "Do not disable Antivirus/DLP."],
+        "escalation_criteria": ["Crash occurs in all applications (indicates OS/Memory failure).", "The file itself is locked by a system process."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "System Boot Lag (10+ Minute Startup)",
+      "category": "Performance",
+      "tags": ["Boot", "Startup", "Slow", "Lag"]
+    },
+    "content": {
+      "problem": "The workstation takes an unacceptable amount of time to reach the login screen or desktop.",
+      "symptoms": [
+        "Stuck on 'Applying Group Policy' for several minutes.",
+        "Desktop icons take minutes to appear after login.",
+        "Heavy disk activity (hard drive light blinking constantly)."
+      ],
+      "preconditions": [
+        "Laptop is plugged into AC power.",
+        "Device has been restarted (not just put to sleep) in the last 24 hours."
+      ],
+      "resolution_steps": [
+        "Open Task Manager -> Startup tab; Disable high-impact apps (Spotify, Personal OneDrive).",
+        "Run 'Disk Cleanup' to remove system update logs and temporary files.",
+        "Ensure there is at least 20GB of free space on the C: drive.",
+        "Install all pending 'Quality Updates' in Windows Update.",
+        "Check for 'Zombied' processes in the background using Resource Monitor."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not use 3rd-party 'Registry Cleaners'.", "Do not modify BIOS settings without IT supervision."],
+        "escalation_criteria": ["System boot time remains over 10 minutes after optimization (likely failing HDD/SSD).", "System hangs on the manufacturer logo."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "Teams or Zoom AV Issues (Cannot See/Hear)",
+      "category": "Collaboration",
+      "tags": ["Teams", "Zoom", "Microphone", "Camera", "Audio", "Video"]
+    },
+    "content": {
+      "problem": "User is in a virtual meeting but their microphone is not picking up audio, or their camera is not displaying video.",
+      "symptoms": [
+        "Pop-up: 'Your microphone isn't working'.",
+        "Camera light is on, but the screen in the app is black.",
+        "Others in the meeting cannot hear the user despite being unmuted."
+      ],
+      "preconditions": [
+        "Hardware (headset/webcam) is physically connected or paired via Bluetooth.",
+        "The application has been granted permission to access the camera/mic in OS settings."
+      ],
+      "resolution_steps": [
+        "Check Physical Mute: Ensure the physical mute button on the headset or mic is OFF.",
+        "Verify Device Selection: In Teams/Zoom Settings -> Devices, ensure the correct headset and camera are selected in the dropdown menus.",
+        "Privacy Settings (Windows/Mac): Search for 'Camera Privacy Settings' in the OS and ensure 'Allow apps to access your camera' is toggled ON.",
+        "Close Conflicting Apps: Ensure other AV apps (e.g., if Zoom is open, it may block Teams from using the camera) are completely closed.",
+        "Restart App: Quit the application entirely (Right-click in taskbar -> Quit) and relaunch it.",
+        "Clear Teams Cache: Navigate to %appdata%\\Microsoft\\Teams and delete all files, then restart."
+      ],
+      "policy_guards": {
+        "do_not": [
+          "Do not disable corporate antivirus or firewall to 'fix' a camera.",
+          "Do not use unapproved 3rd-party video recording software during the call."
+        ],
+        "escalation_criteria": [
+          "Camera/Mic fails in all applications (indicates hardware failure).",
+          "Internal laptop camera is physically damaged or obstructed by a broken privacy shutter."
+        ]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "Reporting Suspected Phishing or Malicious Links",
+      "category": "Security",
+      "tags": ["Phishing", "Security", "Suspicious Email", "Malware"]
+    },
+    "content": {
+      "problem": "User has received a suspicious email or has accidentally clicked a link in an untrusted message.",
+      "symptoms": [
+        "Email asking for urgent password changes or bank details.",
+        "Link redirected to a suspicious login page that doesn't look like the official one.",
+        "Sender address is a 'look-alike' domain (e.g., @micr0soft.co instead of @microsoft.com)."
+      ],
+      "preconditions": [
+        "The email is still available for analysis.",
+        "User is aware of the potential breach."
+      ],
+      "resolution_steps": [
+        "DO NOT CLICK: If the link hasn't been clicked, do not interact with it.",
+        "Use 'Report Phish' Button: Use the built-in Outlook/Gmail reporting tool to notify the Security Team automatically.",
+        "Accidental Click Protocol: If a link was clicked or a password entered, disconnect the device from Wi-Fi immediately to stop data exfiltration.",
+        "Password Reset: Immediately change the corporate password from a known-clean device.",
+        "Submit Ticket: Forward the email as an ATTACHMENT to security-reports@acme.co (do not just 'forward' as it loses header data)."
+      ],
+      "policy_guards": {
+        "do_not": [
+          "Do not reply to the sender or 'dare' them.",
+          "Do not forward the suspicious link to colleagues to 'ask if it's real'."
+        ],
+        "escalation_criteria": [
+          "User confirmed entering corporate credentials into a fake site.",
+          "Device shows signs of infection (new pop-ups, files disappearing) after the click."
+        ]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "Monitor 'No Signal' or Input Mismatch",
+      "category": "Hardware",
+      "tags": ["Display", "Monitor", "HDMI", "DisplayPort", "Black Screen"]
+    },
+    "content": {
+      "problem": "The external monitor is powered on but displays a floating 'No Signal' box or remains black while the laptop is active.",
+      "symptoms": [
+        "Monitor power light is amber/orange instead of white/blue.",
+        "Laptop detects the screen in settings, but no image appears.",
+        "Display intermittently flickers before losing signal."
+      ],
+      "preconditions": [
+        "Monitor is plugged into a functional power outlet.",
+        "Video cable (HDMI/DP/USB-C) is physically connected."
+      ],
+      "resolution_steps": [
+        "Input Source Check: Press the physical 'Source' or 'Input' button on the monitor bezel to cycle through HDMI 1, HDMI 2, and DisplayPort.",
+        "Reseat Cables: Unplug the video cable from both the monitor and the laptop/dock, wait 5 seconds, and plug them back in firmly.",
+        "Windows Projection Mode: Press 'Windows Key + P' on the keyboard and ensure 'Extend' is selected.",
+        "Resolution Sync: If using a high-res monitor, go to Display Settings and lower the refresh rate to 60Hz to rule out cable bandwidth issues.",
+        "Swap Test: Try using a different HDMI/DP cable or a different port on the docking station."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not force a DisplayPort cable into an HDMI port.", "Do not attempt to disassemble the monitor casing."],
+        "escalation_criteria": ["Monitor works with another laptop but not the current one (GPU/Driver failure).", "Physical damage (cracked screen) is visible."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "Laptop Battery Not Charging / Power Logic Reset",
+      "category": "Hardware",
+      "tags": ["Battery", "Power", "Charging", "AC Adapter"]
+    },
+    "content": {
+      "problem": "Laptop is plugged into the official charger, but Windows shows 'Plugged in, not charging' or the battery percentage is dropping.",
+      "symptoms": [
+        "No charging LED light on the side of the laptop.",
+        "System performance drops significantly (throttling) when unplugged.",
+        "Laptop shuts down immediately when the power cable is removed."
+      ],
+      "preconditions": [
+        "Using the official corporate-issued AC adapter.",
+        "No visible fraying or damage to the power cable."
+      ],
+      "resolution_steps": [
+        "Wall Outlet Test: Plug the charger directly into a wall outlet, bypassing power strips or surge protectors.",
+        "Static Discharge (Power Reset): Shut down the laptop. Unplug the charger. Hold the Power button for 30 seconds. Replug and restart.",
+        "Driver Reinstall: Open Device Manager -> Batteries. Right-click 'Microsoft ACPI-Compliant Control Method Battery' and select 'Uninstall'. Restart the PC.",
+        "BIOS Check: Restart and enter BIOS (F2/F12). Check if the AC Adapter type is recognized or listed as 'Unknown'.",
+        "Firmware Update: Check the manufacturer's app (Dell Command / Lenovo Vantage) for 'Power Management' or 'BIOS' updates."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not use 3rd party universal chargers from home.", "Do not attempt to 'recalibrate' the battery by draining it to 0% if it is already failing."],
+        "escalation_criteria": ["Battery is physically bulging or the trackpad is lifting.", "AC adapter is recognized in BIOS as 'Unknown' despite being official hardware."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "External USB Drive Not Recognized",
+      "category": "Peripherals",
+      "tags": ["USB", "External HDD", "Storage", "BitLocker"]
+    },
+    "content": {
+      "problem": "A USB flash drive or external hard drive is plugged in but does not appear in File Explorer ('This PC').",
+      "symptoms": [
+        "USB 'connect' sound plays, but no drive letter (E:, F:) appears.",
+        "Drive appears in 'Device Manager' but is missing from 'File Explorer'.",
+        "Error: 'USB Device Not Recognized'."
+      ],
+      "preconditions": [
+        "The USB port is known to work with other devices (like a mouse).",
+        "The drive is a corporate-approved encrypted device."
+      ],
+      "resolution_steps": [
+        "Disk Management Check: Right-click the Start button -> 'Disk Management'. Locate the drive and check if it needs a 'Drive Letter' assigned.",
+        "Assign Letter: Right-click the drive block -> 'Change Drive Letter and Paths' -> 'Add' -> Assign a letter like 'Z'.",
+        "Power Check: If it is an external HDD, ensure both USB plugs (if Y-cable) are plugged in for sufficient power.",
+        "Driver Refresh: In Device Manager, expand 'Universal Serial Bus controllers', right-click the 'USB Root Hub', and select 'Uninstall device'. Restart the PC to reinstall it.",
+        "BitLocker: If prompted, enter the BitLocker recovery key provided during drive issuance."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not format the drive if it contains data (this erases everything).", "Do not use personal, unencrypted USB drives."],
+        "escalation_criteria": ["Drive makes a 'clicking' noise (mechanical failure).", "Drive fails to appear even in 'Disk Management' on multiple PCs."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "Unresponsive System (Computer Freezing)",
+      "category": "Hardware/OS",
+      "tags": ["Performance", "Freeze", "Crash", "OS"]
+    },
+    "content": {
+      "problem": "The user's workstation or laptop has become completely unresponsive to mouse or keyboard input.",
+      "symptoms": [
+        "Mouse cursor not moving.",
+        "Keyboard 'Caps Lock' light not toggling.",
+        "Screen frozen on a single image.",
+        "Fans spinning loudly (high RPM)."
+      ],
+      "preconditions": [
+        "Device is powered on.",
+        "User has saved recent work (if possible)."
+      ],
+      "resolution_steps": [
+        "Wait for 60 seconds to see if a background process completes.",
+        "Attempt to open Task Manager (Ctrl+Alt+Delete) to identify and kill 'Not Responding' apps.",
+        "If Task Manager won't open, perform a 'Hard Restart' by holding the Power button for 10 full seconds.",
+        "Restart the machine and check for pending OS updates that might resolve driver conflicts.",
+        "Clear temporary files and check disk space to ensure at least 10% is free."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not pull the power cable or battery while the device is running unless the power button fails.", "Do not open the laptop chassis."],
+        "escalation_criteria": ["Machine fails to boot back up after a hard restart.", "Freezing occurs more than 3 times in a single workday."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "Account Lockout (Multiple Failed Logins)",
+      "category": "Security",
+      "tags": ["Account", "Lockout", "Active Directory", "Login"]
+    },
+    "content": {
+      "problem": "User is unable to log in because the system has locked the account due to too many incorrect password attempts.",
+      "symptoms": [
+        "Error message: 'Your account has been locked. Please contact your administrator.'",
+        "Login fails even with the correct password."
+      ],
+      "preconditions": [
+        "User must verify their identity via a second channel (Manager call or MFA).",
+        "User must be an active employee."
+      ],
+      "resolution_steps": [
+        "Verify user identity via HR records or Manager confirmation.",
+        "Access the User Management Console (Active Directory/Okta).",
+        "Locate the user profile and check the 'Account is Locked' status.",
+        "Click 'Unlock Account'.",
+        "Advise the user to wait 5 minutes before trying again to allow for server synchronization."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not unlock accounts for users who cannot prove their identity.", "Do not reveal the previous password."],
+        "escalation_criteria": ["Account locks immediately after being unlocked (indicates a stored stale credential on another device).", "Suspected brute-force attack."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "Low Audio or Microphone Not Working",
+      "category": "Hardware",
+      "tags": ["Audio", "Microphone", "Video Call", "Peripheral"]
+    },
+    "content": {
+      "problem": "User cannot be heard or cannot hear others during virtual meetings or system use.",
+      "symptoms": [
+        "Microphone levels showing no input in settings.",
+        "Sound coming from laptop speakers instead of the headset.",
+        "Muted icon appearing in the system tray."
+      ],
+      "preconditions": [
+        "Peripherals (headset/webcam) are physically connected.",
+        "Volume is turned up on the hardware switch (if applicable)."
+      ],
+      "resolution_steps": [
+        "Check system 'Sound Settings' to ensure the correct Input/Output device is selected as 'Default'.",
+        "Verify app-specific settings (e.g., Zoom/Teams) to ensure the hardware is recognized there.",
+        "Check if the physical 'Mute' button on the headset wire is toggled on.",
+        "Update the audio drivers via the device manager.",
+        "Unplug the device and plug it into a different USB/Audio port."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not install third-party 'Driver Booster' software.", "Do not use non-corporate approved bluetooth devices."],
+        "escalation_criteria": ["Hardware is not recognized by the system at all.", "Audio port appears physically damaged."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "MFA/Authenticator Migration to New Phone",
+      "category": "Access & Identity",
+      "tags": ["MFA", "Authenticator", "New Phone", "Security"]
+    },
+    "content": {
+      "problem": "User has a new mobile device and can no longer receive or generate MFA codes for login.",
+      "symptoms": [
+        "Login screen stuck on 'Enter Code'.",
+        "Authenticator app on new phone is empty.",
+        "Old phone is wiped or unavailable."
+      ],
+      "preconditions": [
+        "User has access to corporate email on a secondary device OR can verify identity via Manager.",
+        "MFA settings are managed via a central portal (e.g., Okta, Microsoft MySignins)."
+      ],
+      "resolution_steps": [
+        "Sign in to the Security Info portal using a 'Backup Method' (SMS or Hardware Token).",
+        "Delete the old device from the 'Devices' list.",
+        "Select 'Add Method' and choose 'Authenticator App'.",
+        "Follow the on-screen QR code prompt using the app on the new phone.",
+        "Save the new 'Recovery Codes' provided at the end of setup."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not disable MFA for the user permanently.", "Do not use personal email for backup codes."],
+        "escalation_criteria": ["User has no backup methods and is completely locked out.", "Old phone was lost/stolen and account needs a security freeze."]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "title": "Wi-Fi Connected but 'No Internet'",
+      "category": "Connectivity",
+      "tags": ["WiFi", "Network", "No Internet", "DNS"]
+    },
+    "content": {
+      "problem": "Device shows a successful connection to the Wi-Fi router, but web pages and apps fail to load.",
+      "symptoms": [
+        "Yellow exclamation mark on the Wi-Fi icon.",
+        "Browser shows 'DNS_PROBE_FINISHED_NO_INTERNET'.",
+        "Internal tools work, but external sites do not."
+      ],
+      "preconditions": [
+        "Other users on the same floor have internet access (isolates issue to one device).",
+        "Airplane mode is off."
+      ],
+      "resolution_steps": [
+        "Toggle Wi-Fi off and back on.",
+        "Forget the 'Corporate' network and reconnect from scratch.",
+        "Open Command Prompt as Admin and run: 'ipconfig /release' then 'ipconfig /renew'.",
+        "Run 'ipconfig /flushdns' to clear corrupted web address paths.",
+        "Check if a manual Proxy is enabled in Settings and disable it."
+      ],
+      "policy_guards": {
+        "do_not": ["Do not reset the office router without Facilities approval.", "Do not disable the system firewall."],
+        "escalation_criteria": ["Multiple users in the same zone report 'No Internet' (indicates a Switch/ISP outage).", "Network adapter hardware failure."]
+      }
+    }
+  }
+]

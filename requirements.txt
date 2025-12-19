@@ -1,0 +1,29 @@
+# For UI Prototyping
+streamlit
+
+# For Langchain Core Functionality
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-pinecone
+langchain-openai
+langchain-groq
+sentence-transformers
+
+# For Vector DB
+pinecone-client
+
+# For General DB
+sqlalchemy
+
+# For Utility 
+numpy
+pydantic
+python-dotenv
+tiktoken
+requests
+openai
+tqdm
+ipykernel
+plotly
